@@ -1,0 +1,45 @@
+{
+    "id": "multi-step-001",
+    "name": "Multi-Step Processing",
+    "description": "Conditional branching with parallel execution",
+    "nodes": [
+        {
+            "id": "check_condition",
+            "plugin_id": "control.conditional",
+            "config": {
+                "true_output": {
+                    "message": "Condition is true"
+                },
+                "false_output": {
+                    "message": "Condition is false"
+                }
+            }
+        },
+        {
+            "id": "send_webhook_a",
+            "plugin_id": "sender.webhook",
+            "config": {
+                "url": "https://api.example.com/endpoint-a",
+                "method": "POST"
+            }
+        },
+        {
+            "id": "send_webhook_b",
+            "plugin_id": "sender.webhook",
+            "config": {
+                "url": "https://api.example.com/endpoint-b",
+                "method": "POST"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "from": "check_condition",
+            "to": "send_webhook_a"
+        },
+        {
+            "from": "check_condition",
+            "to": "send_webhook_b"
+        }
+    ]
+}

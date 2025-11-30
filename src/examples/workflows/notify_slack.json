@@ -1,0 +1,30 @@
+{
+  "id": "notify-slack-001",
+  "name": "Notify Slack on Event",
+  "description": "Receives an event, transforms data, and sends to Slack",
+  "nodes": [
+    {
+      "id": "transform",
+      "plugin_id": "transform.jsonmap",
+      "config": {
+        "mapping": {
+          "user_name": "name",
+          "user_email": "email"
+        }
+      }
+    },
+    {
+      "id": "send_slack",
+      "plugin_id": "sender.slack",
+      "config": {
+        "webhook_url": "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "transform",
+      "to": "send_slack"
+    }
+  ]
+}
